@@ -1,0 +1,18 @@
+[
+  {
+    "sourceFile": "Hola.opus",
+    "outputFile": "mensaje.mp3",
+    "sha256": "a491ac5e6d555c0a93406034f80a7f55c82e508cbd27fff5630ed0910843192e",
+    "durationSeconds": 19.96,
+    "conversion": "Opus mono 48 kHz a MP3 mono 44.1 kHz, libmp3lame q2",
+    "transcription": "Procesada localmente; no se enviaron los audios a un servicio externo."
+  },
+  {
+    "sourceFile": "Sorpresa.opus",
+    "outputFile": "revelacion.mp3",
+    "sha256": "f764bce008b8d829da474b94f914a0f902d43fc95d3752c74db8ee3a93630ebf",
+    "durationSeconds": 29.66,
+    "conversion": "Opus mono 48 kHz a MP3 mono 44.1 kHz, libmp3lame q2",
+    "transcription": "Procesada localmente; no se enviaron los audios a un servicio externo."
+  }
+]

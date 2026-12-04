@@ -20,11 +20,11 @@ for(const viewport of [{width:390,height:844},{width:375,height:667},{width:1440
  await p.getByRole('button',{name:'Escuchar mi sorpresa',exact:true}).click();
  if(!config.voiceReady){await p.locator('dialog[open]').waitFor();await p.getByRole('button',{name:'Revisar sin voz'}).click();}
  await scene(p,1);assert(!/hermano mayor/i.test(await p.locator('body').innerText()));await sizeCheck(p);
- await p.getByRole('button',{name:'Leer con papá'}).click();assert((await p.locator('#subtitle').innerText()).includes('¿Quieres descubrir quién soy?'));
+ await p.getByRole('button',{name:'Leer con papá'}).click();assert.equal(await p.locator('#subtitle').innerText(),config.narrations.mensaje.text);
  await p.screenshot({path:output+`/message-${viewport.width}.png`,fullPage:true});
  await p.getByRole('button',{name:'Descubrir la sorpresa',exact:true}).click();await scene(p,2);assert.equal(await p.locator('iframe').count(),1);await sizeCheck(p);
  await p.frameLocator('iframe').getByRole('button',{name:'Finalizar prueba'}).click();await scene(p,3);assert((await p.locator('h1').innerText()).toLowerCase().includes('hermano mayor'));assert.equal(await p.locator('iframe').count(),0);
- await p.getByRole('button',{name:'Leer con papá'}).click();assert((await p.locator('#subtitle').innerText()).includes('papá te ama muchísimo'));await sizeCheck(p);
+ await p.getByRole('button',{name:'Leer con papá'}).click();assert.equal(await p.locator('#subtitle').innerText(),config.narrations.revelacion.text);await sizeCheck(p);
  await p.screenshot({path:output+`/reveal-${viewport.width}.png`,fullPage:true});
  await p.getByRole('button',{name:'Un abrazo de papá',exact:true}).click();await scene(p,4);assert((await p.locator('body').innerText()).includes('Mi amor por ti nunca cambiará.'));await sizeCheck(p);
  await p.getByRole('button',{name:'Silenciar sonido'}).click();assert.equal(await p.locator('#sound-toggle').getAttribute('aria-pressed'),'true');
@@ -50,5 +50,5 @@ await p.getByRole('button',{name:'Descubrir la sorpresa',exact:true}).click();aw
 assert(await p.evaluate(()=>window.__testMedia.every(m=>m.element.paused)),'all own audio stops for video');
 reports.push({audio:'Fixture only: actual browser playback, cue at currentTime, ducking, silence during TikTok: PASS'});
 await p.close();assert.deepEqual(errors,[],'No app JS exceptions');
-await writeFile(output+'/report.json',JSON.stringify({date:new Date().toISOString(),reports,errors,limitations:['Chromium emulation, not a physical iPhone or Safari','TikTok video events tested with a stub; real audiovisual playback needs a live provider test','No genuine voice MP3s yet; quality and real narration playback pending']},null,2));console.log(JSON.stringify(reports,null,2));
+await writeFile(output+'/report.json',JSON.stringify({date:new Date().toISOString(),reports,errors,limitations:['Chromium emulation, not a physical iPhone or Safari','TikTok video events tested with a stub; real audiovisual playback needs a live provider test','Mechanical fixture test is separate from the real MP3 test; subjective voice quality is for the family to approve']},null,2));console.log(JSON.stringify(reports,null,2));
 }finally{await browser.close();}

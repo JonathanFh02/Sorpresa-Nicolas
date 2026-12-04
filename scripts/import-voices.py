@@ -19,5 +19,6 @@ for name,source in [('mensaje',a.mensaje),('revelacion',a.revelacion)]:
  if source.resolve()!=target.resolve():shutil.copy2(source,target)
  config['narrations'][name]['cues']=[]
 config['voiceReady']=True
+config['voiceCredit']={'label':'Voz sintética: ElevenLabs','url':'https://elevenlabs.io'}
 (ROOT/'js/content.json').write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n')
 print('MP3 integrados. Sin marcas del proveedor, los subtítulos se distribuyen aproximadamente según la duración. Verifica el audio completo.')

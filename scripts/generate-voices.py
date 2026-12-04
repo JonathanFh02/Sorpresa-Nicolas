@@ -68,6 +68,7 @@ def main():
    (ROOT/config['narrations'][name]['file']).write_bytes(audio)
    config['narrations'][name]['cues']=cues
   config['voiceReady']=True
+  config['voiceCredit']={'label':'Voz sintética: ElevenLabs','url':'https://elevenlabs.io'}
   (ROOT/'js/content.json').write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n')
   print('Ambos MP3 y sus subtítulos temporizados están integrados. Falta escuchar y aprobar su calidad.')
 if __name__=='__main__':

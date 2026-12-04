@@ -6,11 +6,12 @@ Cuento interactivo estático de cinco escenas, pensado primero para iPhone. HTML
 
 - Implementado: cinco escenas, ilustraciones originales, música original, efectos, confeti, modo silencioso, reinicio, lectura acompañada y reproductor oficial de TikTok con alternativa.
 - Probado: recorrido completo en Chromium a 390×844, 375×667 y 1440×900; interacción, botones, eventos del reproductor, limpieza de medios y ausencia de excepciones JavaScript propias. Informe y capturas en `tests/output/` (no versionados).
-- Pendiente: los dos MP3 auténticos con una misma voz sintética, escuchar y aprobar esa voz, reproducción real del video y audios en Safari de un iPhone físico.
+- Integrados: `Hola.opus` como bienvenida y `Sorpresa.opus` como revelación, facilitados por el usuario y convertidos a MP3; originales sin modificar. Narración y subtítulos adaptados a sus palabras, con marcas obtenidas mediante transcripción local. El usuario confirmó el nombre Estefa.
+- Pendiente: aprobación de la escucha por la familia y reproducción real del video y audios en Safari de un iPhone físico.
 - Pendiente: autorización de publicación, repositorio remoto, GitHub Pages, URL pública y QR definitivo. No se ha publicado nada.
 - Git está instalado. GitHub CLI (`gh`) no está instalado en las rutas estándar. El conector de GitHub consultado está vinculado a `Comunicaciones11`; debe confirmarse la cuenta de publicación cuando corresponda, no se asumió que fuera la cuenta deseada.
 
-La vista previa avisa a papá si faltan voces; nunca finge haber generado voz IA. Los audios de prueba utilizados por las pruebas automatizadas son una sustitución en memoria del navegador de pruebas, nunca archivos MP3 del proyecto.
+El cuento ya usa los MP3 aportados por papá. El aviso de vista previa solo aparecerá si se desactiva `voiceReady` para una revisión sin audio. No atribuimos a un proveedor no confirmado los archivos aportados por el usuario. Los audios de prueba utilizados por las pruebas automatizadas son una sustitución en memoria del navegador de pruebas, nunca archivos MP3 del proyecto.
 
 ## Abrir localmente
 
@@ -23,6 +24,12 @@ python3 -m http.server 8765 --bind 127.0.0.1
 Abre `http://127.0.0.1:8765`. No abras `index.html` como `file://`: el cuento usa `fetch` para cargar su contenido.
 
 Para probar desde un iPhone en tu misma Wi-Fi puedes servirlo con `--bind 0.0.0.0` y abrir la IP local del Mac con el puerto 8765. Ese servidor es para pruebas, no reemplaza la publicación HTTPS.
+
+## Audios actuales
+
+Los audios activos fueron facilitados por el usuario. `assets/audio/procedencia.json` registra conversión, duración y hashes. No se enviaron a servicios de transcripción: se procesaron localmente para ajustar los subtítulos. Los originales permanecen en su carpeta de origen. Se conserva «Hola, Nico» y el resto del texto del audio, en vez de sustituirlo por el guion anterior.
+
+Los pasos siguientes son opcionales si deseas reemplazarlos en el futuro.
 
 ## Voces IA: opción gratuita desde ElevenLabs
 
@@ -89,7 +96,7 @@ Se usan movimiento reducido, foco de teclado, controles táctiles grandes, estad
 python3 scripts/check-ready.py
 ```
 
-Este control debe pasar. Después: escuchar ambos audios completos, comprobar la reproducción real en iPhone y pedir autorización a papá para publicar el repositorio y la página, como se solicitó. La aprobación todavía no se ha pedido porque faltan los MP3.
+Este control debe pasar. Después: escuchar ambos audios completos, comprobar la reproducción real en iPhone y pedir autorización a papá para publicar el repositorio y la página, como se solicitó. Los MP3 ya están integrados; todavía no se ha autorizado publicar.
 
 Una vez autorizado, con GitHub CLI instalado y autenticado en la cuenta elegida:
 
@@ -129,4 +136,4 @@ node --check js/app.js
 node tests/experience.mjs
 ```
 
-Las pruebas de los eventos de TikTok usan un reproductor simulado; el informe no lo presenta como reproducción real. Las pruebas de sonido verifican el mecanismo con un WAV instrumental, no la calidad de las voces pendientes. No se ha afirmado compatibilidad verificada en un iPhone físico.
+Las pruebas de los eventos de TikTok usan un reproductor simulado; el informe no lo presenta como reproducción real. Las pruebas de `tests/experience.mjs` verifican parte del mecanismo con un WAV de prueba. `tests/real-audio.mjs` utiliza los MP3 auténticos sin sustituirlos: prueba decodificación/reproducción, subtítulos, silencio, volumen de música y el evento nativo de finalización. Las pruebas no valoran subjetivamente la voz. No se ha afirmado compatibilidad verificada en un iPhone físico.

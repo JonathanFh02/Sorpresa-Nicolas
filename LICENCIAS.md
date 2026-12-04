@@ -5,4 +5,4 @@
 - Efectos Web Audio: síntesis original mediante osciladores del navegador. Sin grabaciones de terceros.
 - Nunito: Google Fonts, SIL Open Font License 1.1. Se incluye `assets/fonts/OFL.txt`. https://github.com/google/fonts/tree/main/ofl/nunito
 - TikTok: contenido servido por el reproductor oficial del proveedor, sin copia del archivo. Los derechos pertenecen a sus titulares. https://developers.tiktok.com/doc/embed-player/
-- Voces: todavía no generadas. Cuando se integren desde el plan gratuito de ElevenLabs, se usará la misma voz sintética autorizada en los dos mensajes, con crédito a ElevenLabs y uso personal no comercial. https://elevenlabs.io/text-to-speech
+- Narraciones activas: archivos `Hola.opus` y `Sorpresa.opus` proporcionados por el usuario, quien solicitó su integración. Convertidos a MP3 sin modificar los originales. El proveedor de origen no está confirmado; no se afirma que hayan sido generados por este proyecto ni se atribuyen automáticamente a ElevenLabs. Si el usuario los generó bajo una licencia con atribución, debe conservarse el crédito correspondiente antes de publicar.
