@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06472B">
+  <meta name="description" content="Un pequeño mundo de magia y un mensaje muy especial para Nicolás.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Un mensaje secreto para Nicolás">
+  <meta property="og:description" content="Hay una sorpresa muy especial esperándote. Ábrela con papá.">
+  <title>Un mensaje secreto para Nicolás</title>
+  <link rel="icon" href="assets/images/estrella.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/regalo.webp" as="image">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <div class="world" aria-hidden="true"><div class="aurora aurora-one"></div><div class="aurora aurora-two"></div><div id="stardust"></div><div class="horizon"></div></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <header class="topbar"><a class="wordmark" href="./" aria-label="Volver al comienzo"><span aria-hidden="true">✦</span> un pequeño secreto</a><button id="sound-toggle" class="sound-toggle" aria-label="Silenciar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-waves" d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg><span id="sound-label">Sonido</span></button></header>
+  <main id="story" aria-label="Tu sorpresa especial"></main>
+  <footer class="story-footer"><div class="chapter-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i></div><span>hecho con todo el amor de papá <b aria-hidden="true">♡</b></span></footer>
+  <dialog id="preview-dialog" aria-labelledby="preview-title"><span class="dialog-star" aria-hidden="true">✦</span><h2 id="preview-title">Un detalle para papá</h2><p>Las dos voces de esta sorpresa todavía no se han generado. Esta es una vista previa para revisar el cuento; no incluye narración.</p><p>Antes de mostrársela a Nicolás, completa los MP3 con el generador local.</p><div class="dialog-actions"><button class="button" id="preview-continue">Revisar sin voz</button><button class="text-button" id="preview-cancel">Volver al regalo</button></div></dialog>
+  <noscript>Activa JavaScript para abrir esta sorpresa.</noscript>
+</body>
+</html>
