@@ -4,7 +4,8 @@ const soundButton = document.querySelector('#sound-toggle');
 const previewDialog = document.querySelector('#preview-dialog');
 let content, currentScene = 0, transitioning = false, preview = false, muted = false;
 let narrationKey = null, narrationDone = false, previewCue = 0, cueIndex = -1;
-let iframe = null, playerStarted = false, playerReady = false, sceneToken = 0;
+let sceneToken = 0;
+let litStars = new Set();
 let confettiFrame = 0, advanceTimer = 0, returnVisible = false;
 const voice = new Audio();
 voice.preload = 'auto';
@@ -38,8 +39,6 @@ function stopMedia() {
   voice.pause(); voice.onended=null; voice.ontimeupdate=null; voice.onerror=null;
   voice.removeAttribute('src'); voice.load();
   music.pause();
-  const local=story.querySelector('video'); if(local){local.pause();local.removeAttribute('src');local.load();}
-  iframe?.remove(); iframe=null;playerReady=false;playerStarted=false;
   clearTimeout(advanceTimer); cancelAnimationFrame(confettiFrame);
   const canvas=document.querySelector('#confetti'); canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
 }
@@ -51,8 +50,8 @@ function narratorMarkup(key) {
 function sceneHTML(index) {
   if(index===0)return `<section class="scene welcome" aria-labelledby="scene-title"><p class="eyebrow">Una sorpresa, solo para ti</p>${art('regalo','Un regalo verde con un lazo blanco, rodeado de estrellas')}<h1 id="scene-title" tabindex="-1">¡Hola,<br><em>Nicolás!</em></h1><p class="lead">Alguien muy especial tiene un mensaje para ti.</p><div class="welcome-action"><button id="start" class="button"><span class="play-symbol" aria-hidden="true">▶</span>Escuchar mi sorpresa</button><p class="tiny-note">Busca a papá. La magia se vive juntos.</p></div></section>`;
   if(index===1)return `<section class="scene narration" aria-labelledby="scene-title"><p class="eyebrow">Shhh… acércate un poquito</p>${art('bebe','Un bebé de cuento sonríe y te saluda desde una nube')}<h1 id="scene-title" tabindex="-1">Tenemos un <em>secreto…</em></h1>${narratorMarkup('mensaje')}</section>`;
-  if(index===2)return `<section class="scene video-scene" aria-labelledby="scene-title"><p class="eyebrow">Una pista muy especial</p><h1 id="scene-title" tabindex="-1">Mira con <em>el corazón</em></h1><div class="video-shell" id="video-shell"></div><button class="button" id="video-play"><span class="play-symbol" aria-hidden="true">▶</span>Reproducir mi video</button><p class="status" id="video-status" role="status">Si no se escucha, toca el reproductor para activar su sonido.</p><div class="secondary-actions"><button class="text-button" id="video-next">Ya vi el video, continuar</button><a class="text-button" href="${content.tiktokUrl}" target="_blank" rel="noopener noreferrer">Abrir el video original</a></div></section>`;
-  if(index===3)return `<section class="scene reveal narration" aria-labelledby="scene-title"><div class="balloon" aria-hidden="true"></div><div class="balloon" aria-hidden="true"></div><div class="balloon" aria-hidden="true"></div><p class="eyebrow">¡La magia eres tú!</p><h1 id="scene-title" tabindex="-1">¡Nicolás, vas a ser<br><em>hermano mayor!</em></h1><p class="lead">Una nueva aventura está por comenzar.</p>${art('bebe','Un bebé de cuento sonríe desde una nube')}${narratorMarkup('revelacion')}</section>`;
+  if(index===2)return `<section class="scene magic-game" aria-labelledby="scene-title"><p class="eyebrow">Un poquito de magia, hecha por ti</p><h1 id="scene-title" tabindex="-1">Enciende las<br><em>estrellas, Nicolás</em></h1><p class="lead" id="game-instructions">Toca las 5 estrellas para despertar tu regalo.</p><div class="constellation" role="group" aria-label="Cinco estrellas para encender" aria-describedby="game-instructions"><svg class="constellation-lines" viewBox="0 0 340 330" aria-hidden="true"><path class="constellation-trail" d="M 60 95 L 115 40 L 225 40 L 280 95 L 170 285 Z"/>${[[60,95],[115,40],[225,40],[280,95],[170,285]].map(([x,y],i)=>`<path id="star-ray-${i}" class="star-ray" d="M170 175 L${x} ${y}"/>`).join('')}</svg><div class="game-gift" aria-hidden="true"><div class="gift-halo"></div><img src="assets/images/regalo.webp" alt="" width="200" height="200"></div>${[0,1,2,3,4].map(i=>`<button class="game-star game-star-${i}" data-star="${i}" aria-label="Encender estrella ${i+1}" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="m40 5 10.5 22 24 3.5-17.5 17 4 24L40 60l-21 11.5 4-24-17.5-17 24-3.5Z"/><circle cx="31" cy="38" r="2.3"/><circle cx="49" cy="38" r="2.3"/><path class="star-smile" d="M33 47 Q40 53 47 47"/></svg></button>`).join('')}</div><div class="game-progress" aria-hidden="true"><span id="star-count">0</span> de 5 estrellas encendidas</div><p class="game-status" id="game-status" role="status" aria-live="polite">Cada estrella guarda un poquito de magia.</p><button class="button gift-open" id="open-surprise" disabled><span aria-hidden="true">✦</span><span id="gift-button-label">Enciende las estrellas</span></button></section>`;
+  if(index===3)return `<section class="scene reveal narration" aria-labelledby="scene-title"><div class="balloon" aria-hidden="true"></div><div class="balloon" aria-hidden="true"></div><div class="balloon" aria-hidden="true"></div><p class="eyebrow">¡La magia eres tú!</p><h1 id="scene-title" tabindex="-1">¡Sorpresa, Nicolás!<br><em>¡Vas a tener<br>un hermanito!</em></h1><p class="lead">Una nueva aventura está por comenzar.</p>${art('bebe','Un bebé de cuento sonríe desde una nube')}${narratorMarkup('revelacion')}</section>`;
   return `<section class="scene heart-scene" aria-labelledby="scene-title"><p class="eyebrow">Hoy, mañana y siempre</p><div class="heart-orbit" aria-hidden="true"><div class="big-heart">♥</div><span class="little-star">✦</span></div><h1 id="scene-title" tabindex="-1">Para Nicolás,<br>con todo el <em>amor de papá.</em></h1><p class="lead">Mi amor por ti nunca cambiará. Siempre serás una parte muy especial de mi vida.</p><p class="signature">Te quiero hasta las estrellas. ♡</p><button class="button" id="restart">Volver a vivir la sorpresa</button></section>`;
 }
 async function goTo(index, immediate=false) {
@@ -67,7 +66,7 @@ async function goTo(index, immediate=false) {
   if(index!==0)story.querySelector('h1')?.focus({preventScroll:true});
   bindScene(index);transitioning=false;
   if(index===1 || index===3){if(index===3){celebrate();effect('reveal');}startNarration(index===1?'mensaje':'revelacion');}
-  else if(index===2)setupVideo();else setMusic(index===4);
+  else setMusic(index===2 || index===4);
 }
 function bindScene(index) {
   if(index===0)document.querySelector('#start').onclick=()=>{
@@ -91,7 +90,7 @@ function bindScene(index) {
       narrationDone=true;document.querySelector('#narration-next').textContent=currentScene===1?'Descubrir la sorpresa':'Un abrazo de papá';setMusic(true);
     };
   }
-  if(index===2){document.querySelector('#video-next').onclick=()=>goTo(3);document.querySelector('#video-play').onclick=playVideo;}
+  if(index===2)setupGame();
   if(index===4)document.querySelector('#restart').onclick=()=>{preview=false;music.currentTime=0;goTo(0);};
 }
 function getPhrases(key){return content.narrations[key].text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(s=>s.trim())||[content.narrations[key].text];}
@@ -108,17 +107,32 @@ function startNarration(key) {
 }
 function estimatedCues(text,duration){if(!Number.isFinite(duration))return [];const phrases=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];let offset=0;return phrases.map(phrase=>{const start=offset/text.length*duration;offset+=phrase.length;return {start,end:offset/text.length*duration,text:phrase.trim()};});}
 function playVoice(){const token=sceneToken, request=++voiceSession;setMusic(true,true);voice.play().then(()=>{if(token!==sceneToken||request!==voiceSession)return;story.querySelector('.scene')?.classList.add('talking');document.querySelector('#audio-status').textContent='';document.querySelector('#narration-next').textContent='Escuchando…';}).catch(()=>{if(token!==sceneToken||request!==voiceSession)return;document.querySelector('#audio-status').textContent='Toca el botón para escuchar el mensaje.';document.querySelector('#narration-next').textContent='Escuchar el mensaje';});}
-function playerCommand(type){iframe?.contentWindow?.postMessage({'x-tiktok-player':true,type},'https://www.tiktok.com');}
-function setupVideo(){setMusic(false);const shell=document.querySelector('#video-shell');if(content.localVideo){const video=document.createElement('video');video.src='assets/video/sorpresa.mp4';video.controls=true;video.playsInline=true;video.preload='metadata';video.muted=muted;video.onended=()=>goTo(3);video.onerror=()=>{document.querySelector('#video-status').textContent='El archivo no está disponible. Abre el video original o continúa con papá.';};shell.append(video);return;}
-  iframe=document.createElement('iframe');iframe.title='Un video especial para Nicolás';iframe.allow='autoplay; fullscreen; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.src=`https://www.tiktok.com/player/v1/${content.tiktokId}?autoplay=0&loop=0&controls=1&description=0&music_info=0&rel=0&force_muted=${muted?1:0}`;shell.append(iframe);
+function setupGame(){
+  litStars=new Set();
+  const phrases=['¡Muy bien! Una estrella ya está brillando.','¡Qué bonito! Sigue encendiendo la magia.','¡Tres estrellas! Tu regalo está despertando.','¡Solo falta una estrella!','¡Lo lograste! Ahora abre tu sorpresa.'];
+  document.querySelectorAll('[data-star]').forEach(button=>{
+    button.onclick=()=>{
+      const star=Number(button.dataset.star);
+      if(litStars.has(star)||currentScene!==2)return;
+      unlockAudio();litStars.add(star);effect('star');
+      button.classList.add('lit');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label',`Estrella ${star+1} encendida`);button.disabled=true;
+      document.querySelector(`#star-ray-${star}`).classList.add('lit');
+      document.querySelector('#star-count').textContent=String(litStars.size);
+      document.querySelector('#game-status').textContent=phrases[litStars.size-1];
+      if(litStars.size===5){
+        story.querySelector('.constellation').classList.add('complete');
+        document.querySelector('#game-instructions').textContent='¡Tu magia ha despertado el regalo!';
+        const open=document.querySelector('#open-surprise');open.disabled=false;
+        document.querySelector('#gift-button-label').textContent='Abrir mi sorpresa';
+        open.classList.add('ready');
+      }
+    };
+  });
+  document.querySelector('#open-surprise').onclick=()=>{if(litStars.size===5){unlockAudio();effect('open');goTo(3);}};
 }
-function playVideo(){voice.pause();music.pause();const local=story.querySelector('video');if(local){local.muted=muted;local.play().catch(()=>{document.querySelector('#video-status').textContent='Toca el botón de reproducir dentro del video.';});return;}playerCommand(muted?'mute':'unMute');playerCommand('play');document.querySelector('#video-status').textContent=playerReady?'Si Safari pide otro toque, pulsa reproducir dentro del video.':'Espera un momento. Si no aparece, puedes abrir el video original.';}
-window.addEventListener('message',event=>{if(currentScene!==2||!iframe||event.origin!=='https://www.tiktok.com'||event.source!==iframe.contentWindow)return;const data=event.data;if(!data||data['x-tiktok-player']!==true)return;if(data.type==='onPlayerReady'){playerReady=true;playerCommand(muted?'mute':'unMute');}
-  if(data.type==='onStateChange'){if(data.value===1){playerStarted=true;document.querySelector('#video-status').textContent='';}if(data.value===0&&playerStarted)goTo(3);}
-  if(data.type==='onPlayerError')document.querySelector('#video-status').textContent='TikTok no pudo reproducirlo aquí. Abre el video original y luego vuelve para continuar.';
-});
-soundButton.onclick=()=>{muted=!muted;voice.muted=muted;music.muted=muted;soundButton.setAttribute('aria-pressed',String(muted));soundButton.setAttribute('aria-label',muted?'Activar sonido':'Silenciar sonido');document.querySelector('#sound-label').textContent=muted?'Sin sonido':'Sonido';if(currentScene===2){playerCommand(muted?'mute':'unMute');const local=story.querySelector('video');if(local)local.muted=muted;}else if(!muted&&currentScene>0){unlockAudio();setMusic(true,!voice.paused);}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){returnVisible=!voice.paused;voice.pause();music.pause();story.querySelector('video')?.pause();playerCommand('pause');story.querySelector('.scene')?.classList.remove('talking');}else if(currentScene===1||currentScene===3){if(returnVisible&&!narrationDone){document.querySelector('#audio-status').textContent='Toca para seguir escuchando.';document.querySelector('#narration-next').textContent='Seguir escuchando';}returnVisible=false;}else if(currentScene===4)setMusic(true);});
+
+soundButton.onclick=()=>{muted=!muted;voice.muted=muted;music.muted=muted;soundButton.setAttribute('aria-pressed',String(muted));soundButton.setAttribute('aria-label',muted?'Activar sonido':'Silenciar sonido');document.querySelector('#sound-label').textContent=muted?'Sin sonido':'Sonido';if(!muted&&currentScene>0){unlockAudio();setMusic(true,!voice.paused);}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){returnVisible=!voice.paused;voice.pause();music.pause();story.querySelector('.scene')?.classList.remove('talking');}else if(currentScene===1||currentScene===3){if(returnVisible&&!narrationDone){document.querySelector('#audio-status').textContent='Toca para seguir escuchando.';document.querySelector('#narration-next').textContent='Seguir escuchando';}returnVisible=false;}else if(currentScene===2||currentScene===4)setMusic(true);});
 window.addEventListener('pagehide',()=>{voice.pause();music.pause();});
 document.querySelector('#preview-continue').onclick=()=>{preview=true;previewDialog.close();unlockAudio();goTo(1);};document.querySelector('#preview-cancel').onclick=()=>previewDialog.close();
 function stars(){const host=document.querySelector('#stardust');for(let i=0;i<42;i++){const star=document.createElement('i');star.className=`spark ${i%6===0?'cross':''}`;star.style.cssText=`--x:${(i*47.31)%100}%;--y:${(i*23.71)%100}%;--size:${i%6===0?12:2+i%3}px;--duration:${2+i%5}s;--delay:-${i%7}s`;host.append(star);}}

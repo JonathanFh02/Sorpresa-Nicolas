@@ -11,6 +11,5 @@ for n in c['narrations'].values():
  if not p.exists() or p.stat().st_size<1000:errors.append('Falta '+n['file'])
 for f in ['assets/images/regalo.webp','assets/images/bebe.webp','assets/fonts/nunito.woff2','assets/audio/luz-de-estrellas.wav']:
  if not (r/f).is_file():errors.append('Falta '+f)
-if c['localVideo'] and not (r/'assets/video/sorpresa.mp4').is_file():errors.append('Activaste el video local pero falta el MP4 autorizado.')
 if errors:sys.exit('\n'.join(errors))
-print('Recursos presentes. Antes de publicar: audición de ambos MP3, prueba de video en iPhone y autorización de papá.')
+print('Recursos presentes. Antes de publicar: audición de ambos MP3, prueba del juego en iPhone y autorización de papá.')

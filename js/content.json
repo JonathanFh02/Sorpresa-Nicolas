@@ -1,8 +1,5 @@
 {
   "voiceReady": true,
-  "tiktokId": "7682774922837511457",
-  "tiktokUrl": "https://www.tiktok.com/@embarazoybebe_/video/7682774922837511457",
-  "localVideo": false,
   "narrations": {
     "mensaje": {
       "file": "assets/audio/mensaje.mp3",
@@ -104,5 +101,6 @@
   "voiceCredit": {
     "label": "Audio compartido por papá"
   },
-  "voiceSource": "Archivos facilitados por el usuario: Hola.opus y Sorpresa.opus, convertidos a MP3 sin modificar los originales."
+  "voiceSource": "Archivos facilitados por el usuario: Hola.opus y Sorpresa.opus, convertidos a MP3 sin modificar los originales.",
+  "interactiveScene": "constellation-game"
 }

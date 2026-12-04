@@ -7,7 +7,6 @@ const root=new URL('../',import.meta.url).pathname,config=JSON.parse(await readF
 const b=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});let errors=[];p.on('pageerror',e=>errors.push(e.message));
 await p.addInitScript(()=>{window.__media=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!window.__media.includes(this))window.__media.push(this);return play.call(this)};});
-await p.route('https://www.tiktok.com/player/**',r=>r.fulfill({contentType:'text/html',body:'<html><body>Player stub only; no real TikTok playback asserted.</body></html>'}));
 const report={kind:'Real user-provided MP3 playback in Chromium',files:[],errors};
 async function state(n){await p.waitForFunction(n=>document.body.dataset.scene===String(n),n);}
 async function testVoice(key){
@@ -27,9 +26,9 @@ try{
  await p.goto('http://127.0.0.1:8765');await state(0);await p.getByRole('button',{name:'Escuchar mi sorpresa',exact:true}).click();await state(1);
  assert.equal(await p.locator('dialog[open]').count(),0);assert(!/Vista previa/.test(await p.locator('body').innerText()));assert(!/hermano mayor/.test(await p.locator('body').innerText()));
  await testVoice('mensaje');await p.getByRole('button',{name:'Descubrir la sorpresa',exact:true}).click();await state(2);
- assert(await p.evaluate(()=>window.__media.every(a=>a.paused)));
- await p.getByRole('button',{name:'Ya vi el video, continuar',exact:true}).click();await state(3);await testVoice('revelacion');
+ assert(await p.evaluate(()=>window.__media.filter(a=>a.src.endsWith('.mp3')).every(a=>a.paused)));
+ for(const id of [0,1,2,3,4])await p.locator(`[data-star="${id}"]`).click();await p.getByRole('button',{name:'Abrir mi sorpresa',exact:true}).click();await state(3);await testVoice('revelacion');
  await p.getByRole('button',{name:'Un abrazo de papá',exact:true}).click();await state(4);assert.deepEqual(errors,[]);
- report.result='PASS';report.limitations=['No physical iPhone or Safari run','Actual TikTok playback not exercised','Automated playback check does not assess subjective voice quality'];
+ report.result='PASS';report.limitations=['No physical iPhone or Safari run','Automated playback check does not assess subjective voice quality'];
  await writeFile(root+'tests/output/real-audio-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 }finally{await b.close();}
