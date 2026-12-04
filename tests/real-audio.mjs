@@ -19,7 +19,8 @@ async function testVoice(key){
  await p.getByRole('button',{name:'Silenciar sonido',exact:true}).click();assert(await p.evaluate(key=>window.__media.find(a=>a.src.includes('/'+key)).muted,key));
  await p.getByRole('button',{name:'Activar sonido',exact:true}).click();
  await p.evaluate(key=>{const a=window.__media.find(a=>a.src.includes('/'+key));a.currentTime=a.duration-.2;},key);
- await p.getByRole('button',{name:key==='mensaje'?'Descubrir la sorpresa':'Un abrazo de papá',exact:true}).waitFor();
+ console.log(`Comprobando final nativo de ${key} (${details.duration.toFixed(1)} s).`);
+ await p.getByRole('button',{name:key==='mensaje'?'Descubrir la sorpresa':'Un abrazo de papá',exact:true}).waitFor({timeout:Math.ceil(details.duration*1000)+10000});
  report.files.push({key,...details,verified:['decoded actual MP3','playback currentTime advanced','subtitle at measured cue','music ducking','mute/unmute','native ended event']});
 }
 try{
