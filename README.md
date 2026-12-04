@@ -8,8 +8,10 @@ Cuento interactivo estático de cinco escenas, pensado primero para iPhone. HTML
 - Probado: recorrido completo en Chromium a 390×844, 375×667 y 1440×900; interacción, botones, avance y reinicio del juego, limpieza de medios y ausencia de excepciones JavaScript propias. Informe y capturas en `tests/output/` (no versionados).
 - Integrados: `Hola.opus` como bienvenida y `Sorpresa.opus` como revelación, facilitados por el usuario y convertidos a MP3; originales sin modificar. Narración y subtítulos adaptados a sus palabras, con marcas obtenidas mediante transcripción local. El usuario confirmó el nombre Estefa.
 - Pendiente: aprobación de la escucha por la familia y prueba del juego y los audios en Safari de un iPhone físico.
-- Pendiente: autorización de publicación, repositorio remoto, GitHub Pages, URL pública y QR definitivo. No se ha publicado nada.
-- Git está instalado. GitHub CLI (`gh`) no está instalado en las rutas estándar. El conector de GitHub consultado está vinculado a `Comunicaciones11`; debe confirmarse la cuenta de publicación cuando corresponda, no se asumió que fuera la cuenta deseada.
+- Publicado con autorización del usuario en https://jonathanfh02.github.io/Sorpresa-Nicolas/
+- Repositorio: https://github.com/JonathanFh02/Sorpresa-Nicolas
+- QR definitivo PNG/SVG verificado por decodificación independiente; tarjeta A5 disponible en PDF, PNG y HTML en `tarjeta/`.
+- Git está instalado. GitHub CLI se preparó localmente en `.private/tools/gh` (excluido de Git), con el binario oficial verificado por SHA-256. El usuario autenticó `JonathanFh02` y autorizó la publicación. Las credenciales permanecen en el llavero del Mac, no en el proyecto.
 
 El cuento ya usa los MP3 aportados por papá. El aviso de vista previa solo aparecerá si se desactiva `voiceReady` para una revisión sin audio. No atribuimos a un proveedor no confirmado los archivos aportados por el usuario. Los audios de prueba utilizados por las pruebas automatizadas son una sustitución en memoria del navegador de pruebas, nunca archivos MP3 del proyecto.
 
@@ -88,7 +90,7 @@ Se usan movimiento reducido, foco de teclado, controles táctiles grandes, estad
 python3 scripts/check-ready.py
 ```
 
-Este control debe pasar. Después: escuchar ambos audios completos, comprobar los audios y el juego en iPhone y pedir autorización a papá para publicar el repositorio y la página, como se solicitó. Los MP3 ya están integrados; todavía no se ha autorizado publicar.
+Este control debe pasar. Después: escuchar ambos audios completos, comprobar los audios y el juego en iPhone y pedir autorización a papá para publicar el repositorio y la página, como se solicitó. Los MP3 están integrados, el usuario aprobó la revisión y autorizó publicar. La publicación ya se completó; estas instrucciones quedan como referencia para futuras actualizaciones.
 
 Una vez autorizado, con GitHub CLI instalado y autenticado en la cuenta elegida:
 
@@ -102,15 +104,15 @@ Si ya existe el sitio, consulta el estado y actualiza la configuración existent
 
 ## QR y tarjeta
 
-El diseño imprimible está en `tarjeta/tarjeta.html`, tamaño A5. Ahora indica claramente que falta el QR; no contiene un QR falso, un enlace local ni uno que dirija a TikTok.
+La tarjeta definitiva está en `tarjeta/tarjeta-nicolas.pdf` (A5 de una página), `tarjeta/tarjeta-nicolas.png` y `tarjeta/tarjeta.html`. El QR de `tarjeta/qr.png` y `tarjeta/qr.svg` dirige a https://jonathanfh02.github.io/Sorpresa-Nicolas/, no a una dirección local.
 
-Las dependencias de generación/decodificación ya están en `.venv/`. Cuando la URL publicada responda correctamente:
+Las dependencias de generación/decodificación están en `.venv/`. El QR ya se generó y verificó; para regenerarlo:
 
 ```sh
-.venv/bin/python scripts/generate-qr.py 'https://PROPIETARIO.github.io/NOMBRE_DEL_REPOSITORIO/'
+.venv/bin/python scripts/generate-qr.py 'https://jonathanfh02.github.io/Sorpresa-Nicolas/'
 ```
 
-El script comprueba la respuesta y el título del cuento, genera `tarjeta/qr.png` y `tarjeta/qr.svg` con la misma matriz QR y decodifica independientemente el PNG para confirmar la URL. La tarjeta carga el PNG cuando existe. Abre la tarjeta desde el servidor e imprime al 100% en A5, o dos unidades en A4.
+El script comprueba la respuesta y el título del cuento, genera `tarjeta/qr.png` y `tarjeta/qr.svg` con la misma matriz QR y decodifica independientemente el PNG para confirmar la URL. La tarjeta HTML carga el PNG verificado. Abre la tarjeta desde el servidor e imprime al 100% en A5, o dos unidades en A4.
 
 Si recreas el entorno QR en otro equipo:
 
@@ -129,3 +131,7 @@ node tests/experience.mjs
 ```
 
 Las pruebas de `tests/experience.mjs` verifican parte del mecanismo con un WAV de prueba. `tests/real-audio.mjs` utiliza los MP3 auténticos sin sustituirlos: prueba decodificación/reproducción, subtítulos, silencio, volumen de música y el evento nativo de finalización. Las pruebas no valoran subjetivamente la voz. No se ha afirmado compatibilidad verificada en un iPhone físico.
+
+## Verificación de la publicación
+
+`tests/public-site.mjs` recorre la URL pública en pantalla móvil, comprueba las cinco escenas, el bloqueo del regalo hasta completar el juego, la revelación y el reinicio. Se verificaron los hashes de ambos MP3 descargados del sitio público contra los archivos locales. Los informes y las imágenes de verificación están en `tests/output/` (excluidos de Git).
