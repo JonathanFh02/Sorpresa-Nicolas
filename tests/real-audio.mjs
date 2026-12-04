@@ -10,15 +10,15 @@ await p.addInitScript(()=>{window.__media=[];const play=HTMLMediaElement.prototy
 const report={kind:'Real user-provided MP3 playback in Chromium',files:[],errors};
 async function state(n){await p.waitForFunction(n=>document.body.dataset.scene===String(n),n);}
 async function testVoice(key){
- await p.waitForFunction(key=>window.__media.some(a=>a.src.endsWith(key+'.mp3')&&a.currentTime>.3&&!a.paused),key);
- const details=await p.evaluate(key=>{const a=window.__media.find(a=>a.src.endsWith(key+'.mp3'));return{duration:a.duration,readyState:a.readyState,currentTime:a.currentTime,src:a.src};},key);
+ await p.waitForFunction(key=>window.__media.some(a=>a.src.includes('/'+key)&&a.currentTime>.3&&!a.paused),key);
+ const details=await p.evaluate(key=>{const a=window.__media.find(a=>a.src.includes('/'+key));return{duration:a.duration,readyState:a.readyState,currentTime:a.currentTime,src:a.src};},key);
  assert(Math.abs(details.duration-config.narrations[key].duration)<.3);assert(details.readyState>=2);assert(details.currentTime>0);
- const cue=config.narrations[key].cues[2];await p.evaluate(({key,time})=>{const a=window.__media.find(a=>a.src.endsWith(key+'.mp3'));a.currentTime=time;}, {key,time:cue.start+.15});
+ const cue=config.narrations[key].cues[2];await p.evaluate(({key,time})=>{const a=window.__media.find(a=>a.src.includes('/'+key));a.currentTime=time;}, {key,time:cue.start+.15});
  await p.waitForFunction(text=>document.querySelector('#subtitle').textContent===text,cue.text);
  assert(await p.evaluate(()=>window.__media.find(a=>a.src.includes('luz-de-estrellas')).volume<.1));
- await p.getByRole('button',{name:'Silenciar sonido',exact:true}).click();assert(await p.evaluate(key=>window.__media.find(a=>a.src.endsWith(key+'.mp3')).muted,key));
+ await p.getByRole('button',{name:'Silenciar sonido',exact:true}).click();assert(await p.evaluate(key=>window.__media.find(a=>a.src.includes('/'+key)).muted,key));
  await p.getByRole('button',{name:'Activar sonido',exact:true}).click();
- await p.evaluate(key=>{const a=window.__media.find(a=>a.src.endsWith(key+'.mp3'));a.currentTime=a.duration-.2;},key);
+ await p.evaluate(key=>{const a=window.__media.find(a=>a.src.includes('/'+key));a.currentTime=a.duration-.2;},key);
  await p.getByRole('button',{name:key==='mensaje'?'Descubrir la sorpresa':'Un abrazo de papá',exact:true}).waitFor();
  report.files.push({key,...details,verified:['decoded actual MP3','playback currentTime advanced','subtitle at measured cue','music ducking','mute/unmute','native ended event']});
 }

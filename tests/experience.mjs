@@ -51,13 +51,13 @@ await p.waitForFunction(()=>document.querySelector('.talking'));
 await p.evaluate(()=>{window.__testMedia=[];});
 // HTMLAudioElements are not in DOM: instrument play/pause before second narration via prototype.
 await p.evaluate(()=>{const play=HTMLMediaElement.prototype.play,pause=HTMLMediaElement.prototype.pause;HTMLMediaElement.prototype.play=function(){window.__testMedia.push({action:'play',src:this.src,volume:this.volume,element:this});return play.call(this)};HTMLMediaElement.prototype.pause=function(){window.__testMedia.push({action:'pause',src:this.src,element:this});return pause.call(this)};});
-await p.getByRole('button',{name:'Volver a escuchar',exact:true}).click();await p.waitForFunction(()=>window.__testMedia.some(m=>m.action==='play'&&m.src.includes('mensaje.mp3')));
-await p.evaluate(()=>{const a=window.__testMedia.find(m=>m.src.includes('mensaje.mp3')).element;a.currentTime=3;a.dispatchEvent(new Event('timeupdate'));});
+await p.getByRole('button',{name:'Volver a escuchar',exact:true}).click();await p.waitForFunction(()=>window.__testMedia.some(m=>m.action==='play'&&m.src.includes('/mensaje')));
+await p.evaluate(()=>{const a=window.__testMedia.find(m=>m.src.includes('/mensaje')).element;a.currentTime=3;a.dispatchEvent(new Event('timeupdate'));});
 assert.equal(await p.locator('#subtitle').innerText(),'Segunda frase de prueba');
 assert(await p.evaluate(()=>window.__testMedia.some(m=>m.action==='play'&&m.src.includes('luz-de-estrellas')&&m.volume<.1)));
-await p.evaluate(()=>window.__testMedia.find(m=>m.src.includes('mensaje.mp3')).element.dispatchEvent(new Event('ended')));
+await p.evaluate(()=>window.__testMedia.find(m=>m.src.includes('/mensaje')).element.dispatchEvent(new Event('ended')));
 await p.getByRole('button',{name:'Descubrir la sorpresa',exact:true}).click();await scene(p,2);
-assert(await p.evaluate(()=>window.__testMedia.filter(m=>m.src.includes('mensaje.mp3')).every(m=>m.element.paused)),'narration stops during the game');
+assert(await p.evaluate(()=>window.__testMedia.filter(m=>m.src.includes('/mensaje')).every(m=>m.element.paused)),'narration stops during the game');
 reports.push({audio:'Fixture only: actual browser playback, cue at currentTime, ducking, narration cleanup before game: PASS'});
 await p.close();assert.deepEqual(errors,[],'No app JS exceptions');
 await writeFile(output+'/report.json',JSON.stringify({date:new Date().toISOString(),reports,errors,limitations:['Chromium emulation, not a physical iPhone or Safari','Mechanical fixture test is separate from the real MP3 test; subjective voice quality is for the family to approve']},null,2));console.log(JSON.stringify(reports,null,2));

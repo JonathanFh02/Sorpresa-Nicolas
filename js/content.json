@@ -2,105 +2,107 @@
   "voiceReady": true,
   "narrations": {
     "mensaje": {
-      "file": "assets/audio/mensaje.mp3",
+      "file": "assets/audio/mensaje-v2.mp3",
       "text": "¡Hola, Nico! Hoy tenemos un secreto muy especial para ti. Papá y Estefa quieren compartir contigo una sorpresa llena de amor. Es el comienzo de nuevas aventuras, juegos y momentos muy bonitos. ¿Estás listo para descubrirla?",
       "cues": [
         {
-          "start": 2.92,
-          "end": 4.38,
+          "start": 0.12,
+          "end": 1.58,
           "text": "¡Hola, Nico!"
         },
         {
-          "start": 4.38,
-          "end": 7.28,
+          "start": 1.58,
+          "end": 4.48,
           "text": "Hoy tenemos un secreto muy especial para ti."
         },
         {
-          "start": 7.28,
-          "end": 9.38,
+          "start": 4.48,
+          "end": 6.58,
           "text": "Papá y Estefa quieren compartir contigo"
         },
         {
-          "start": 9.38,
-          "end": 11.54,
+          "start": 6.58,
+          "end": 8.74,
           "text": "una sorpresa llena de amor."
         },
         {
-          "start": 11.54,
-          "end": 14.0,
+          "start": 8.74,
+          "end": 11.2,
           "text": "Es el comienzo de nuevas aventuras,"
         },
         {
-          "start": 14.0,
-          "end": 16.66,
+          "start": 11.2,
+          "end": 13.86,
           "text": "juegos y momentos muy bonitos."
         },
         {
-          "start": 16.66,
-          "end": 19.96,
+          "start": 13.86,
+          "end": 17.154,
           "text": "¿Estás listo para descubrirla?"
         }
       ],
-      "duration": 19.96,
-      "timingSource": "Transcripción local automática con marcas de palabra; puntuación revisada."
+      "duration": 17.153515,
+      "timingSource": "Transcripción local automática con marcas de palabra; puntuación revisada. Marcas desplazadas tras recortar el silencio inicial.",
+      "leadingTrimSeconds": 2.8
     },
     "revelacion": {
-      "file": "assets/audio/revelacion.mp3",
+      "file": "assets/audio/revelacion-v2.mp3",
       "text": "¡Sorpresa, Nicolás! ¡Vas a ser hermano mayor! Un hermanito está por llegar y, cuando crezca, podrán jugar, reír y descubrir muchas cosas juntos. Y hay algo que papá quiere que sepas: te ama muchísimo. Su amor por ti nunca cambiará y siempre tendrás un lugar muy especial en su corazón. ¡Esta nueva aventura también está llena de amor para ti!",
       "cues": [
         {
-          "start": 2.28,
-          "end": 4.1,
+          "start": 0.12,
+          "end": 1.94,
           "text": "¡Sorpresa, Nicolás!"
         },
         {
-          "start": 4.1,
-          "end": 5.94,
+          "start": 1.94,
+          "end": 3.78,
           "text": "¡Vas a ser hermano mayor!"
         },
         {
-          "start": 5.94,
-          "end": 8.66,
+          "start": 3.78,
+          "end": 6.5,
           "text": "Un hermanito está por llegar y, cuando crezca,"
         },
         {
-          "start": 8.66,
-          "end": 13.1,
+          "start": 6.5,
+          "end": 10.94,
           "text": "podrán jugar, reír y descubrir muchas cosas juntos."
         },
         {
-          "start": 13.1,
-          "end": 15.48,
+          "start": 10.94,
+          "end": 13.32,
           "text": "Y hay algo que papá quiere que sepas:"
         },
         {
-          "start": 15.48,
-          "end": 17.62,
+          "start": 13.32,
+          "end": 15.46,
           "text": "te ama muchísimo."
         },
         {
-          "start": 17.62,
-          "end": 20.32,
+          "start": 15.46,
+          "end": 18.16,
           "text": "Su amor por ti nunca cambiará"
         },
         {
-          "start": 20.32,
-          "end": 23.8,
+          "start": 18.16,
+          "end": 21.64,
           "text": "y siempre tendrás un lugar muy especial en su corazón."
         },
         {
-          "start": 23.8,
-          "end": 29.66,
+          "start": 21.64,
+          "end": 27.494,
           "text": "¡Esta nueva aventura también está llena de amor para ti!"
         }
       ],
-      "duration": 29.66,
-      "timingSource": "Transcripción local automática con marcas de palabra; puntuación revisada."
+      "duration": 27.493515,
+      "timingSource": "Transcripción local automática con marcas de palabra; puntuación revisada. Marcas desplazadas tras recortar el silencio inicial.",
+      "leadingTrimSeconds": 2.16
     }
   },
   "voiceCredit": {
     "label": "Audio compartido por papá"
   },
-  "voiceSource": "Archivos facilitados por el usuario: Hola.opus y Sorpresa.opus, convertidos a MP3 sin modificar los originales.",
+  "voiceSource": "Hola.opus y Sorpresa.opus aportados por el usuario. Silencio inicial recortado con autorización; originales conservados sin modificar.",
   "interactiveScene": "constellation-game"
 }
