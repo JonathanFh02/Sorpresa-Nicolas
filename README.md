@@ -63,7 +63,7 @@ Fuentes técnicas:
 
 ## Video
 
-El enlace corto se resolvió a https://www.tiktok.com/@embarazoybebe_/video/7682774922837511457. El endpoint oficial oEmbed y el reproductor respondieron correctamente por HTTP; eso no asegura la reproducción en cada dispositivo o región.
+El enlace corto se resolvió a https://www.tiktok.com/@embarazoybebe_/video/7682774922837511457. El endpoint oficial oEmbed y el reproductor respondieron correctamente por HTTP. En la prueba real en Chromium el reproductor emitió `onPlayerReady`, pero rechazó reproducir con error 2005 `TOO_MANY_REQUESTS`. Por tanto, la reproducción audiovisual real no está validada. La alternativa de enlace original y continuación manual está disponible; para reproducción interna controlada se requiere un MP4 autorizado.
 
 El cuento carga `https://www.tiktok.com/player/v1/7682774922837511457` solo en la escena de video. Detiene la voz y la música antes de cargarlo. Valida origen y ventana de los mensajes de TikTok; avanza al recibir el final después de haber observado reproducción. Siempre ofrece continuar manualmente y abrir el original si el proveedor falla. Al salir destruye el iframe.
 
