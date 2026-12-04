@@ -10,13 +10,14 @@
     "originalPreserved": true
   },
   {
-    "sourceFile": "Sorpresa.opus",
-    "outputFile": "revelacion-v2.mp3",
-    "sha256": "dcfaf56bc49378838df4bbe1e7ae9400be8a8aaed0aa3e83812aceaee11d9863",
-    "durationSeconds": 27.493515,
-    "leadingTrimSeconds": 2.16,
-    "conversion": "Opus original a MP3 mono 44.1 kHz, libmp3lame q2; recorte exclusivamente al inicio",
-    "transcription": "Procesada localmente; marcas ajustadas por el recorte.",
+    "sourceFile": "Hola Hermanito.opus",
+    "sourceSha256": "0a884b96ba5ab7a11c6957ea9a7c1a7b8ce408acc41f8ed6afb4802dc96314fb",
+    "outputFile": "revelacion-v3.mp3",
+    "sha256": "808bee23da1866151c46f288273d6779fe939dc1e104aac23731e5ef96bb7962",
+    "durationSeconds": 75.713515,
+    "leadingTrimSeconds": 0,
+    "conversion": "Grabación completa Opus a MP3 mono 44.1 kHz, libmp3lame q2; sin recortar ni alterar la voz",
+    "transcription": "Procesada localmente con marcas de palabra; no se enviaron audios a un proveedor externo.",
     "originalPreserved": true
   }
 ]

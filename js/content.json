@@ -46,63 +46,109 @@
       "leadingTrimSeconds": 2.8
     },
     "revelacion": {
-      "file": "assets/audio/revelacion-v2.mp3",
-      "text": "¡Sorpresa, Nicolás! ¡Vas a ser hermano mayor! Un hermanito está por llegar y, cuando crezca, podrán jugar, reír y descubrir muchas cosas juntos. Y hay algo que papá quiere que sepas: te ama muchísimo. Su amor por ti nunca cambiará y siempre tendrás un lugar muy especial en su corazón. ¡Esta nueva aventura también está llena de amor para ti!",
+      "file": "assets/audio/revelacion-v3.mp3",
+      "text": "Hola, hermanito. Todavía no me conoces, pero yo ya estoy deseando conocerte a ti. Sé que quizás todos hablan de mí y de cómo será mi llegada, pero quiero que sepas algo. Yo no vengo a quitarte tu lugar. Vengo a compartir contigo una vida llena de aventuras, juegos, risas y muchos secretos. Mamá me ha contado que vas a ser mi hermano mayor y creo que tuve mucha suerte, porque cuando yo llegue voy a necesitar a alguien que me enseñe tantas cosas. Quiero que seas tú quien me enseñe a jugar, a reír y hasta hacer pequeñas travesuras. Y aunque algún día peleemos por un juguete, recuerda que siempre serás mi hermano mayor. Ahora mismo estoy aquí, en la pancita de mamá, esperando el día en que pueda mirarte por primera vez. Y cuando me tengas en tus brazos, quiero que sepas que ya te quiero muchísimo. Espérame, hermanito, porque muy pronto dejarás de ser el único y te convertirás en mi persona favorita para crecer juntos.",
       "cues": [
         {
-          "start": 0.12,
-          "end": 1.94,
-          "text": "¡Sorpresa, Nicolás!"
+          "start": 0.72,
+          "end": 2.66,
+          "text": "Hola, hermanito."
         },
         {
-          "start": 1.94,
-          "end": 3.78,
-          "text": "¡Vas a ser hermano mayor!"
+          "start": 2.66,
+          "end": 8.34,
+          "text": "Todavía no me conoces, pero yo ya estoy deseando conocerte a ti."
         },
         {
-          "start": 3.78,
-          "end": 6.5,
-          "text": "Un hermanito está por llegar y, cuando crezca,"
+          "start": 8.34,
+          "end": 13.46,
+          "text": "Sé que quizás todos hablan de mí y de cómo será mi llegada,"
         },
         {
-          "start": 6.5,
-          "end": 10.94,
-          "text": "podrán jugar, reír y descubrir muchas cosas juntos."
+          "start": 13.46,
+          "end": 15.82,
+          "text": "pero quiero que sepas algo."
         },
         {
-          "start": 10.94,
-          "end": 13.32,
-          "text": "Y hay algo que papá quiere que sepas:"
+          "start": 15.82,
+          "end": 18.3,
+          "text": "Yo no vengo a quitarte tu lugar."
         },
         {
-          "start": 13.32,
-          "end": 15.46,
-          "text": "te ama muchísimo."
+          "start": 18.3,
+          "end": 22.32,
+          "text": "Vengo a compartir contigo una vida llena de aventuras,"
         },
         {
-          "start": 15.46,
-          "end": 18.16,
-          "text": "Su amor por ti nunca cambiará"
+          "start": 22.32,
+          "end": 25.12,
+          "text": "juegos, risas y muchos secretos."
         },
         {
-          "start": 18.16,
-          "end": 21.64,
-          "text": "y siempre tendrás un lugar muy especial en su corazón."
+          "start": 25.12,
+          "end": 31.14,
+          "text": "Mamá me ha contado que vas a ser mi hermano mayor y creo que tuve mucha suerte,"
         },
         {
-          "start": 21.64,
-          "end": 27.494,
-          "text": "¡Esta nueva aventura también está llena de amor para ti!"
+          "start": 31.14,
+          "end": 36.66,
+          "text": "porque cuando yo llegue voy a necesitar a alguien que me enseñe tantas cosas."
+        },
+        {
+          "start": 36.66,
+          "end": 40.46,
+          "text": "Quiero que seas tú quien me enseñe a jugar,"
+        },
+        {
+          "start": 40.46,
+          "end": 44.42,
+          "text": "a reír y hasta hacer pequeñas travesuras."
+        },
+        {
+          "start": 44.42,
+          "end": 47.94,
+          "text": "Y aunque algún día peleemos por un juguete,"
+        },
+        {
+          "start": 47.94,
+          "end": 50.84,
+          "text": "recuerda que siempre serás mi hermano mayor."
+        },
+        {
+          "start": 50.84,
+          "end": 55.04,
+          "text": "Ahora mismo estoy aquí, en la pancita de mamá,"
+        },
+        {
+          "start": 55.04,
+          "end": 59.28,
+          "text": "esperando el día en que pueda mirarte por primera vez."
+        },
+        {
+          "start": 59.28,
+          "end": 65.26,
+          "text": "Y cuando me tengas en tus brazos, quiero que sepas que ya te quiero muchísimo."
+        },
+        {
+          "start": 65.26,
+          "end": 71.94,
+          "text": "Espérame, hermanito, porque muy pronto dejarás de ser el único y te convertirás en mi"
+        },
+        {
+          "start": 71.94,
+          "end": 75.714,
+          "text": "persona favorita para crecer juntos."
         }
       ],
-      "duration": 27.493515,
-      "timingSource": "Transcripción local automática con marcas de palabra; puntuación revisada. Marcas desplazadas tras recortar el silencio inicial.",
-      "leadingTrimSeconds": 2.16
+      "duration": 75.713515,
+      "timingSource": "Transcripción local Whisper small con marcas de palabra y revisión de puntuación; audio completo, sin recortes.",
+      "leadingTrimSeconds": 0,
+      "sourceFile": "Hola Hermanito.opus"
     }
   },
   "voiceCredit": {
     "label": "Audio compartido por papá"
   },
-  "voiceSource": "Hola.opus y Sorpresa.opus aportados por el usuario. Silencio inicial recortado con autorización; originales conservados sin modificar.",
+  "voiceSource": "Bienvenida: Hola.opus, con el recorte inicial aprobado. Revelación: grabación familiar Hola Hermanito.opus, conservada completa por indicación del usuario. No se clonó ni sintetizó ninguna voz.",
   "interactiveScene": "constellation-game"
 }

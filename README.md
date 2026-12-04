@@ -6,7 +6,7 @@ Cuento interactivo estático de cinco escenas, pensado primero para iPhone. HTML
 
 - Implementado: cinco escenas, ilustraciones originales, música original, efectos, confeti, modo silencioso, reinicio, lectura acompañada y juego de cinco estrellas con revelación al completar.
 - Probado: recorrido completo en Chromium a 390×844, 375×667 y 1440×900; interacción, botones, avance y reinicio del juego, limpieza de medios y ausencia de excepciones JavaScript propias. Informe y capturas en `tests/output/` (no versionados).
-- Integrados: `Hola.opus` como bienvenida y `Sorpresa.opus` como revelación, facilitados por el usuario y convertidos a MP3; originales sin modificar. Se recortaron 2,80 s del inicio de Hola y 2,16 s del inicio de Sorpresa, conservando margen antes de la primera palabra. Narración y subtítulos adaptados a sus palabras, con marcas obtenidas mediante transcripción local. El usuario confirmó el nombre Estefa.
+- Integrados: `Hola.opus` como bienvenida y `Hola Hermanito.opus` como revelación, facilitados por el usuario y convertidos a MP3; originales sin modificar. La bienvenida conserva el recorte inicial de 2,80 s. La nueva revelación es la grabación familiar completa de 75,71 s, sin recortes, conforme a la elección del usuario. Narración y subtítulos adaptados a sus palabras, con marcas obtenidas mediante transcripción local. El usuario confirmó el nombre Estefa.
 - Pendiente: aprobación de la escucha por la familia y prueba del juego y los audios en Safari de un iPhone físico.
 - Publicado con autorización del usuario en https://jonathanfh02.github.io/Sorpresa-Nicolas/
 - Repositorio: https://github.com/JonathanFh02/Sorpresa-Nicolas
@@ -29,7 +29,7 @@ Para probar desde un iPhone en tu misma Wi-Fi puedes servirlo con `--bind 0.0.0.
 
 ## Audios actuales
 
-Los audios activos fueron facilitados por el usuario. `assets/audio/procedencia.json` registra conversión, recorte, duración y hashes. Los archivos activos son `mensaje-v2.mp3` y `revelacion-v2.mp3`, con subtítulos desplazados por el mismo tiempo del recorte. No se enviaron a servicios de transcripción: se procesaron localmente para ajustar los subtítulos. Los originales permanecen en su carpeta de origen. Se conserva «Hola, Nico» y el resto del texto del audio, en vez de sustituirlo por el guion anterior.
+Los audios activos fueron facilitados por el usuario. `assets/audio/procedencia.json` registra conversión, recorte, duración y hashes. Los archivos activos son `mensaje-v2.mp3` y `revelacion-v3.mp3`. La revelación tiene nuevos subtítulos con tiempos medidos localmente y mantiene la grabación completa, incluida la frase sobre mamá que el usuario eligió conservar. No se enviaron a servicios de transcripción: se procesaron localmente para ajustar los subtítulos. Los originales permanecen en su carpeta de origen. Se conserva «Hola, Nico» y el resto del texto del audio, en vez de sustituirlo por el guion anterior.
 
 Los pasos siguientes son opcionales si deseas reemplazarlos en el futuro.
 
